@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADAS Live Analysis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="bg-gray-900 text-gray-200 font-sans antialiased">
+    <div class="min-h-screen p-4 sm:p-8 bg-grid">
+        <div class="container mx-auto max-w-6xl">
+            <!-- Simplified Navigation -->
+            <nav class="flex justify-between items-center mb-8">
+                <a href="{{ url_for('home') }}" class="text-2xl font-bold text-cyan-400">ADAS Project</a>
+                <div>
+                    <a href="{{ url_for('launch_app') }}" class="text-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg transition-all">
+                        <i class="fas fa-arrow-left mr-2"></i>New Analysis
+                    </a>
+                </div>
+            </nav>
+
+            <!-- Main Content -->
+            <main class="flex flex-col items-center">
+                <div class="w-full max-w-4xl text-center mb-6">
+                    <h1 class="text-4xl font-bold text-cyan-400">Live Analysis Feed</h1>
+                    <p class="text-lg text-gray-400 mt-2">
+                        {% if source_type == 'file' %}
+                            Source: <span class="font-semibold text-white">{{ source_name }}</span>
+                        {% else %}
+                            Source: <span class="font-semibold text-white">Live Camera Feed</span>
+                        {% endif %}
+                    </p>
+                </div>
+                
+                <!-- Video Display Area -->
+                <div class="w-full max-w-4xl bg-black rounded-lg shadow-2xl overflow-hidden border-2 border-cyan-500 animate-pulse-live">
+                    <img id="video-feed" src="{{ url_for('video_feed', source_type=source_type, source_name=source_name) }}" alt="Video Stream is loading...">
+                </div>
+            </main>
+        </div>
+    </div>
+</body>
+</html>

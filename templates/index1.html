@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADAS Web Application</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="bg-gray-900 text-gray-200 font-sans">
+    <div class="container mx-auto p-4 md:p-8">
+        <header class="text-center mb-8">
+            <h1 class="text-4xl md:text-5xl font-bold text-cyan-400">Advanced Driver Assistance System</h1>
+            <p class="text-lg text-gray-400 mt-2">Upload a video to begin real-time safety analysis.</p>
+        </header>
+
+        <main>
+            <div class="bg-gray-800 border border-gray-700 rounded-lg shadow-lg p-6 max-w-2xl mx-auto">
+                <h2 class="text-2xl font-semibold mb-4 text-center">Upload Video File</h2>
+                <p class="text-gray-400 mb-6 text-center">Supported: MP4, AVI, MOV, WEBM. Max size: 100MB.</p>
+                <form action="/" method="post" enctype="multipart/form-data" class="space-y-6">
+                    <div>
+                        <label for="file-upload" class="block text-sm font-medium text-gray-300 mb-2">Select Video</label>
+                        <input type="file" name="file" id="file-upload" class="block w-full text-sm text-gray-400
+                            file:mr-4 file:py-2 file:px-4
+                            file:rounded-md file:border-0
+                            file:text-sm file:font-semibold
+                            file:bg-cyan-500 file:text-white
+                            hover:file:bg-cyan-600 transition duration-200 cursor-pointer" required>
+                    </div>
+                    <div>
+                        <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-lg transition duration-300 ease-in-out transform hover:scale-105">
+                            Start Processing
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </main>
+        
+        <footer class="text-center mt-12 text-gray-500">
+            <p>&copy; 2025 ADAS Project. Built on October 12, 2025, in Chennai, India.</p>
+        </footer>
+    </div>
+</body>
+</html>
+

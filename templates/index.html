@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Launch ADAS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="bg-gray-900 text-gray-200 font-sans antialiased">
+    <div class="min-h-screen p-4 sm:p-8 bg-grid">
+        <div class="container mx-auto max-w-6xl">
+            <!-- Navigation Header -->
+            <nav class="flex justify-between items-center mb-12">
+                <a href="{{ url_for('home') }}" class="text-2xl font-bold text-cyan-400">ADAS Project</a>
+                <div class="flex items-center space-x-6 text-lg">
+                    <a href="{{ url_for('home') }}" class="text-gray-400 hover:text-cyan-400 transition-colors">Home</a>
+                    <a href="{{ url_for('features') }}" class="text-gray-400 hover:text-cyan-400 transition-colors">Features</a>
+                    <a href="{{ url_for('launch_app') }}" class="text-white font-semibold border-b-2 border-cyan-400">Launch App</a>
+                </div>
+            </nav>
+
+            <!-- Main Content Grid -->
+            <div class="grid lg:grid-cols-2 gap-10 items-start">
+                <!-- Left Column: File Upload -->
+                <div class="bg-gray-800/50 backdrop-blur-sm border border-gray-700 rounded-lg shadow-lg p-8 h-full">
+                    <div class="text-center">
+                        <i class="fas fa-file-video text-5xl text-indigo-400"></i>
+                        <h2 class="text-3xl font-bold mt-4">Upload a Video File</h2>
+                        <p class="text-gray-400 mt-2 mb-6">Analyze a pre-recorded video. Supports MP4, AVI, MOV.</p>
+                    </div>
+                    <form action="{{ url_for('launch_app') }}" method="post" enctype="multipart/form-data" class="space-y-6">
+                        <div>
+                            <label for="file-upload" class="sr-only">Select Video</label>
+                            <input type="file" name="file" id="file-upload" class="block w-full text-sm text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-cyan-500 file:text-white hover:file:bg-cyan-600 transition duration-200 cursor-pointer" required>
+                        </div>
+                        <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-lg transition-all duration-300 transform hover:scale-105">
+                            <i class="fas fa-cogs mr-2"></i> Start Processing
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Right Column: Live Camera -->
+                <div class="bg-gray-800/50 backdrop-blur-sm border border-gray-700 rounded-lg shadow-lg p-8 h-full">
+                    <div class="text-center">
+                        <i class="fas fa-camera-retro text-5xl text-teal-400"></i>
+                        <h2 class="text-3xl font-bold mt-4">Use a Live Camera</h2>
+                        <p class="text-gray-400 mt-2 mb-6">Use your connected webcam or USB camera for real-time analysis.</p>
+                    </div>
+                    <a href="{{ url_for('stream_page', source_type='camera', source_name='live') }}" class="block text-center w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-3 px-4 rounded-lg transition-all duration-300 transform hover:scale-105">
+                       <i class="fas fa-play-circle mr-2"></i> Start Live Feed
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

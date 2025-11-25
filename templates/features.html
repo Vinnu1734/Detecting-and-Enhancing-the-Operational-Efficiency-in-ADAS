@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADAS Features</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="bg-gray-900 text-gray-200 font-sans antialiased">
+    <div class="min-h-screen p-4 sm:p-8 bg-grid">
+        <div class="container mx-auto max-w-5xl">
+            <header class="text-center mb-12">
+                <h1 class="text-4xl md:text-5xl font-bold text-cyan-400">System Features & Technology</h1>
+                <p class="text-lg text-gray-400 mt-2">An overview of the core components powering our ADAS solution.</p>
+            </header>
+
+            <main class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature Card: Object Detection -->
+                <div class="feature-card">
+                    <h3 class="text-xl font-semibold text-white">Real-Time Object Detection</h3>
+                    <p class="text-gray-400 mt-2">Utilizes YOLOv8 models to detect vehicles, pedestrians, and animals with high accuracy and speed, ensuring timely awareness.</p>
+                </div>
+                <!-- Feature Card: Weather Classification -->
+                <div class="feature-card">
+                    <h3 class="text-xl font-semibold text-white">Adaptive Weather Classification</h3>
+                    <p class="text-gray-400 mt-2">A heuristic-based classifier analyzes each frame to identify Normal, Rain, or Snow/Fog conditions in real-time.</p>
+                </div>
+                <!-- Feature Card: Model Switching -->
+                <div class="feature-card">
+                    <h3 class="text-xl font-semibold text-white">Conditional Model Switching</h3>
+                    <p class="text-gray-400 mt-2">Dynamically activates the optimal YOLOv8 model based on the detected weather, maximizing performance in adverse conditions.</p>
+                </div>
+                <!-- Feature Card: Dehazing -->
+                <div class="feature-card">
+                    <h3 class="text-xl font-semibold text-white">Visibility Enhancement</h3>
+                    <p class="text-gray-400 mt-2">Applies CLAHE (Contrast Limited Adaptive Histogram Equalization) to dehaze foggy or snowy frames, improving detection clarity.</p>
+                </div>
+                <!-- Feature Card: Distance Estimation -->
+                <div class="feature-card">
+                    <h3 class="text-xl font-semibold text-white">Monocular Distance Estimation</h3>
+                    <p class="text-gray-400 mt-2">Calculates the distance to detected vehicles using monocular vision techniques, providing crucial proximity data.</p>
+                </div>
+                <!-- Feature Card: Alerts -->
+                <div class="feature-card">
+                    <h3 class="text-xl font-semibold text-white">Visual & Audio Alerts</h3>
+                    <p class="text-gray-400 mt-2">Provides on-screen warnings ("Unsafe," "Critical") and prepares for audio beeps when unsafe proximity is detected.</p>
+                </div>
+            </main>
+
+            <footer class="text-center mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
+                 <a href="{{ url_for('home') }}" class="w-full sm:w-auto text-center bg-gray-700 hover:bg-gray-600 text-white font-bold py-3 px-8 rounded-lg transition-all duration-300">
+                    Back to Home
+                </a>
+                <a href="{{ url_for('launch_app') }}" class="w-full sm:w-auto text-center bg-cyan-600 hover:bg-cyan-700 text-white font-bold py-3 px-8 rounded-lg transition-all duration-300">
+                    Launch ADAS
+                </a>
+            </footer>
+        </div>
+    </div>
+</body>
+</html>
+

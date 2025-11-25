@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADAS Project Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="bg-gray-900 text-gray-200 font-sans antialiased">
+
+    <!-- Header Navigation -->
+    <header class="bg-black bg-opacity-50 fixed top-0 left-0 right-0 z-50 backdrop-blur-sm">
+        <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0">
+                    <a href="{{ url_for('home') }}" class="text-2xl font-bold text-cyan-400">ADAS Project</a>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#about" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">About</a>
+                        <a href="#status" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Project Status</a>
+                        <a href="#features" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Features</a>
+                        <a href="#team" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Team</a>
+                        <a href="{{ url_for('launch_app') }}" class="bg-cyan-500 text-white hover:bg-cyan-600 px-4 py-2 rounded-md text-sm font-bold transition-colors">Launch App</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="relative h-screen flex items-center justify-center text-center bg-cover bg-center" id="hero-section">
+            <div class="absolute inset-0 bg-black opacity-60"></div>
+            <div class="relative z-10 p-4">
+                <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold text-white leading-tight mb-4">
+                    Revolutionizing Road Safety <br class="hidden md:block"> with <span class="text-cyan-400">AI-Powered Vision</span>
+                </h1>
+                <p class="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto mb-8">
+                    An Advanced Driver Assistance System designed to enhance driver awareness and prevent accidents in adverse weather and challenging road conditions.
+                </p>
+                <div class="flex justify-center gap-4">
+                    <a href="#about" class="bg-transparent border-2 border-cyan-400 text-cyan-400 font-bold py-3 px-8 rounded-full hover:bg-cyan-400 hover:text-black transition-all duration-300 transform hover:scale-105">Learn More</a>
+                    <a href="{{ url_for('launch_app') }}" class="bg-white text-gray-900 font-bold py-3 px-8 rounded-full hover:bg-gray-200 transition-all duration-300 transform hover:scale-105">Launch ADAS</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About The Project Section -->
+        <section id="about" class="py-20 bg-gray-800">
+            <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-4xl font-bold mb-4 text-cyan-400">About The Project</h2>
+                <p class="text-lg text-gray-400 max-w-4xl mx-auto">
+                    This project presents a cutting-edge Advanced Driver Assistance System (ADAS) engineered to significantly improve driving safety, particularly in hazardous weather like fog, rain, and snow. By integrating multiple AI models, the system provides real-time analysis of the driving environment. It dynamically classifies the current weather, activates the appropriate specialized detection model, and identifies a wide range of objects including vehicles, pedestrians, and road hazards like potholes. Coupled with a monocular vision-based distance estimation algorithm, the system issues both visual and audio alerts, empowering drivers with the critical information needed to react proactively and avoid potential collisions.
+                </p>
+            </div>
+        </section>
+        
+        <!-- NEW: Project Status Section -->
+        <section id="status" class="py-20 bg-gray-900">
+            <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-bold text-center mb-12 text-cyan-400">Project Status & Feature Checklist</h2>
+                <div class="bg-gray-800 border border-gray-700 rounded-lg shadow-lg overflow-hidden">
+                    <table class="w-full text-left">
+                        <thead class="bg-gray-700 text-gray-300 uppercase text-sm">
+                            <tr>
+                                <th class="py-3 px-6">Feature</th>
+                                <th class="py-3 px-6">Requirement</th>
+                                <th class="py-3 px-6">Current Status</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-700">
+                            <tr class="hover:bg-gray-700/50 transition-colors">
+                                <td class="py-4 px-6 font-semibold">Video Input</td>
+                                <td class="py-4 px-6">Accept real-time stream (USB camera) and video file.</td>
+                                <td class="py-4 px-6 text-green-400">✅ Implemented</td>
+                            </tr>
+                            <tr class="hover:bg-gray-700/50 transition-colors">
+                                <td class="py-4 px-6 font-semibold">Preprocessing</td>
+                                <td class="py-4 px-6">Apply video dehazing (CLAHE) for foggy frames and resize to 640x640.</td>
+                                <td class="py-4 px-6 text-green-400">✅ Implemented</td>
+                            </tr>
+                            <tr class="hover:bg-gray-700/50 transition-colors">
+                                <td class="py-4 px-6 font-semibold">Weather Classification</td>
+                                <td class="py-4 px-6">Build a CNN/ResNet classifier for snow, rain, fog, normal.</td>
+                                <td class="py-4 px-6 text-green-400">✅ Implemented</td>
+                            </tr>
+                            <tr class="hover:bg-gray-700/50 transition-colors">
+                                <td class="py-4 px-6 font-semibold">Object Detection</td>
+                                <td class="py-4 px-6">Detect vehicles, pedestrians, animals, and potholes.</td>
+                                <td class="py-4 px-6 text-green-400">✅ Completly implemented.</td>
+                            </tr>
+                            <tr class="hover:bg-gray-700/50 transition-colors">
+                                <td class="py-4 px-6 font-semibold">Conditional Switching</td>
+                                <td class="py-4 px-6">Dynamically select the correct YOLO model based on weather.</td>
+                                <td class="py-4 px-6 text-green-400">✅ Framework Implemented</td>
+                            </tr>
+                            <tr class="hover:bg-gray-700/50 transition-colors">
+                                <td class="py-4 px-6 font-semibold">Distance Estimation</td>
+                                <td class="py-4 px-6">Implement monocular distance estimation for vehicles.</td>
+                                <td class="py-4 px-6 text-green-400">✅ Implemented (Expanded to multiple classes)</td>
+                            </tr>
+                            <tr class="hover:bg-gray-700/50 transition-colors">
+                                <td class="py-4 px-6 font-semibold">Output & Visualization</td>
+                                <td class="py-4 px-6">Overlay detections, save video, provide audio/visual alerts, show FPS.</td>
+                                <td class="py-4 px-6 text-green-400">✅ Implemented</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ADAS in India Section -->
+        <section id="importance" class="py-20 bg-indigo-900 bg-opacity-30">
+            <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-4xl font-bold mb-4 text-cyan-400">The Critical Need for ADAS in India</h2>
+                    <p class="text-lg text-gray-300 mb-4">
+                        India faces some of the most challenging road conditions in the world, with a high rate of traffic accidents exacerbated by unpredictable weather and diverse roadway hazards.
+                    </p>
+                    <ul class="list-disc list-inside space-y-2 text-lg text-gray-400">
+                        <li>High traffic density and varied driving behaviors.</li>
+                        <li>Prevalence of potholes and poorly maintained roads.</li>
+                        <li>Sudden and severe weather changes, including monsoons and fog.</li>
+                    </ul>
+                    <p class="text-lg text-gray-300 mt-4">
+                        This ADAS project is a vital step towards democratizing advanced safety technology, making it accessible and effective for the unique challenges of Indian roads, ultimately aiming to save lives.
+                    </p>
+                </div>
+                <div class="flex justify-center">
+                    <img src="{{ url_for('static', filename='bgadas2.jpg') }}" alt="Robot driving a car, representing advanced ADAS technology" class="rounded-lg shadow-2xl">
+                </div>
+            </div>
+        </section>
+
+        <!-- Technologies Section -->
+        <section id="tech" class="py-20 bg-cover bg-center" id="tech-section">
+             <div class="absolute inset-0 bg-black opacity-70"></div>
+             <div class="relative z-10 container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-4xl font-bold mb-12 text-cyan-400">Technologies Involved</h2>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
+                    <div class="flex flex-col items-center"><i class="fas fa-flask text-5xl text-indigo-400 mb-2"></i><span class="font-semibold">Flask</span></div>
+                    <div class="flex flex-col items-center"><i class="fas fa-camera text-5xl text-indigo-400 mb-2"></i><span class="font-semibold">OpenCV</span></div>
+                    <div class="flex flex-col items-center"><i class="fas fa-brain text-5xl text-indigo-400 mb-2"></i><span class="font-semibold">YOLOv8</span></div>
+                    <div class="flex flex-col items-center"><i class="fas fa-fire text-5xl text-indigo-400 mb-2"></i><span class="font-semibold">PyTorch</span></div>
+                    <div class="flex flex-col items-center"><i class="fab fa-html5 text-5xl text-indigo-400 mb-2"></i><span class="font-semibold">HTML/CSS/JS</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="py-20 bg-gray-800">
+            <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-bold text-center mb-12 text-cyan-400">Core Features</h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-gray-900 p-6 rounded-lg border border-gray-700">
+                        <i class="fas fa-cloud-sun-rain text-3xl text-cyan-400 mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-2">Adaptive Weather Classification</h3>
+                        <p class="text-gray-400">Automatically detects weather conditions (Normal, Rain, Snow/Fog) and deploys the optimal detection model.</p>
+                    </div>
+                    <div class="bg-gray-900 p-6 rounded-lg border border-gray-700">
+                        <i class="fas fa-car-burst text-3xl text-cyan-400 mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-2">Multi-Object Detection</h3>
+                        <p class="text-gray-400">Identifies critical objects including vehicles, pedestrians, motorcycles, and hazardous potholes.</p>
+                    </div>
+                    <div class="bg-gray-900 p-6 rounded-lg border border-gray-700">
+                        <i class="fas fa-ruler-horizontal text-3xl text-cyan-400 mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-2">Distance Estimation</h3>
+                        <p class="text-gray-400">Calculates the real-time distance to detected objects to assess collision risk accurately.</p>
+                    </div>
+                    <div class="bg-gray-900 p-6 rounded-lg border border-gray-700">
+                        <i class="fas fa-volume-up text-3xl text-cyan-400 mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-2">Multi-Modal Alerts</h3>
+                        <p class="text-gray-400">Issues both clear on-screen visual warnings and audible alarms for immediate driver feedback.</p>
+                    </div>
+                     <div class="bg-gray-900 p-6 rounded-lg border border-gray-700">
+                        <i class="fas fa-low-vision text-3xl text-cyan-400 mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-2">Video Dehazing</h3>
+                        <p class="text-gray-400">Employs CLAHE pre-processing to enhance video clarity and improve detection in foggy or snowy conditions.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+<!-- Team Section -->
+<section id="team" class="py-20">
+    <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-4xl font-bold mb-12 text-cyan-400">Meet The Team</h2>
+
+        <!-- Members aligned side by side -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12">
+
+            <!-- Smriti -->
+            <div class="text-center">
+                <img class="w-32 h-32 rounded-full mx-auto mb-4 border-4 border-cyan-400"
+                     src="{{ url_for('static', filename='images/team/Smriti.jpg') }}" alt="Smriti">
+                <h3 class="text-2xl font-bold">Smriti Sivakumar Mallya</h3>
+                <p class="text-gray-400">PES2UG22CS562</p>
+                <div class="flex justify-center space-x-4 mt-4 text-2xl">
+                    <a href="#" class="text-gray-400 hover:text-cyan-400"><i class="fab fa-github"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-cyan-400"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+
+            <!-- Sangeeta -->
+            <div class="text-center">
+                <img class="w-32 h-32 rounded-full mx-auto mb-4 border-4 border-cyan-400"
+                     src="{{ url_for('static', filename='images/team/Sangeeta.jpg') }}" alt="Sangeeta">
+                <h3 class="text-2xl font-bold">Sangeeta Hosalli</h3>
+                <p class="text-gray-400">PES2UG22CS499</p>
+                <div class="flex justify-center space-x-4 mt-4 text-2xl">
+                    <a href="#" class="text-gray-400 hover:text-cyan-400"><i class="fab fa-github"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-cyan-400"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+
+            <!-- Vinod -->
+            <div class="text-center">
+                <img class="w-32 h-32 rounded-full mx-auto mb-4 border-4 border-cyan-400"
+                     src="{{ url_for('static', filename='K:\Project\templates\Photos\vinod.jpg') }}" alt="Vinod">
+                <h3 class="text-2xl font-bold">K Vinod</h3>
+                <p class="text-gray-400">PES2UG22CS246</p>
+                <div class="flex justify-center space-x-4 mt-4 text-2xl">
+                    <a href="#" class="text-gray-400 hover:text-cyan-400"><i class="fab fa-github"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-cyan-400"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+
+            <!-- Jayanth -->
+            <div class="text-center">
+                <img class="w-32 h-32 rounded-full mx-auto mb-4 border-4 border-cyan-400"
+                     src="{{ url_for('static', filename='templates\Photos\jayanth.jpg') }}" alt="Jayanth">
+                <h3 class="text-2xl font-bold">Jayanth M</h3>
+                <p class="text-gray-400">PES2UG22CS234</p>
+                <div class="flex justify-center space-x-4 mt-4 text-2xl">
+                    <a href="#" class="text-gray-400 hover:text-cyan-400"><i class="fab fa-github"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-cyan-400"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 border-t border-gray-700 py-6">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-500">
+            <p>&copy; 2025 ADAS Project. Built on November 15, 2025 in Bengaluru.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
